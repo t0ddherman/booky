@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booky</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Booky</h1>
+      <p>Browse your Calibre library from Google Drive</p>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Library Source</h2>
+          <form id="source-form">
+            <label>
+              Calibre metadata JSON URL
+              <input id="metadata-url" type="url" placeholder="https://.../calibre-library.json" required />
+            </label>
+            <button type="submit">Load Library</button>
+          </form>
+          <details class="hint">
+            <summary>Google Drive setup</summary>
+            <p>
+              Host a public JSON export of your Calibre metadata in your Drive folder and paste the
+              direct download URL here.
+            </p>
+          </details>
+          <p id="status" class="status"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Search</h2>
+          <input id="search-input" type="search" placeholder="Title, author, tag..." />
+        </section>
+
+        <section class="panel">
+          <h2>Filters</h2>
+          <label>
+            Author
+            <select id="author-filter">
+              <option value="">All authors</option>
+            </select>
+          </label>
+          <label>
+            Genre / Tag
+            <select id="genre-filter">
+              <option value="">All genres</option>
+            </select>
+          </label>
+          <label>
+            Language
+            <select id="language-filter">
+              <option value="">All languages</option>
+            </select>
+          </label>
+          <label>
+            Year
+            <select id="year-filter">
+              <option value="">All years</option>
+            </select>
+          </label>
+          <button id="clear-filters" type="button" class="secondary">Clear filters</button>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="results-header">
+          <h2>Books</h2>
+          <span id="result-count">0 results</span>
+        </div>
+        <div id="book-grid" class="book-grid"></div>
+      </section>
+    </main>
+
+    <dialog id="book-detail" class="book-detail">
+      <article id="book-detail-content"></article>
+      <form method="dialog">
+        <button>Close</button>
+      </form>
+    </dialog>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

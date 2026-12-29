@@ -1,0 +1,47 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "The Left Hand of Darkness",
+      "authors": ["Ursula K. Le Guin"],
+      "tags": ["Science Fiction", "Classic"],
+      "series": "Hainish Cycle",
+      "series_index": "4",
+      "publisher": "Ace",
+      "language": "en",
+      "rating": 5,
+      "isbn": "9780441478125",
+      "pubdate": "1969-03-01",
+      "comments": "A landmark of anthropological science fiction.",
+      "formats": ["EPUB", "MOBI"],
+      "coverUrl": "https://placehold.co/400x600/1f2937/e5e7eb?text=LHOD",
+      "epubUrl": "https://example.com/downloads/the-left-hand-of-darkness.epub"
+    },
+    {
+      "id": "2",
+      "title": "Pride and Prejudice",
+      "authors": ["Jane Austen"],
+      "tags": ["Romance", "Classic"],
+      "publisher": "T. Egerton",
+      "language": "en",
+      "rating": 5,
+      "pubdate": "1813-01-28",
+      "formats": ["EPUB"],
+      "coverUrl": "https://placehold.co/400x600/1f2937/e5e7eb?text=P%26P",
+      "epubUrl": "https://example.com/downloads/pride-and-prejudice.epub"
+    },
+    {
+      "id": "3",
+      "title": "Norwegian Wood",
+      "authors": ["Haruki Murakami"],
+      "tags": ["Literary Fiction", "Drama"],
+      "publisher": "Kodansha",
+      "language": "ja",
+      "rating": 4,
+      "pubdate": "1987-09-04",
+      "formats": ["EPUB", "PDF"],
+      "coverUrl": "https://placehold.co/400x600/1f2937/e5e7eb?text=NW",
+      "epubUrl": "https://example.com/downloads/norwegian-wood.epub"
+    }
+  ]
+}
