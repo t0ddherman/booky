@@ -17,6 +17,19 @@ Booky is a static GitHub Pages app for browsing a Calibre library with a modern,
 3. Upload the JSON file and EPUB files to a public Google Drive folder.
 4. Copy a direct URL to your JSON file and load it using the **Calibre metadata JSON URL** form in the app.
 
+## GitHub Pages deployment
+
+This repository includes a GitHub Actions workflow that publishes the static app with GitHub Pages.
+
+1. Open **Settings → Pages** in the GitHub repository.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Optionally open **Settings → Secrets and variables → Actions → Variables** and add:
+   - `BOOKY_METADATA_URL`: the public/direct URL to your Calibre metadata JSON file.
+4. Push to `main` or run **Deploy to GitHub Pages** manually from the Actions tab.
+
+The workflow exposes `BOOKY_METADATA_URL` as a deployment environment variable and writes it to `config.json`,
+so the app loads it automatically. When the variable is not set, the app uses `sample-library.json`.
+
 ### Expected JSON shape
 
 ```json

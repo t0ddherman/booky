@@ -48,7 +48,28 @@ function init() {
     applyFilters();
   });
 
-  loadLibrary(SAMPLE_CONFIG_URL);
+  bootLibrary();
+}
+
+async function bootLibrary() {
+  let metadataUrl = "";
+
+  try {
+    const response = await fetch("./config.json", { cache: "no-store" });
+    if (response.ok) {
+      const config = await response.json();
+      metadataUrl = config.metadataUrl || "";
+    }
+  } catch {
+    // A missing config is normal for a local/static development server.
+  }
+
+  if (metadataUrl) {
+    metadataUrlInput.value = metadataUrl;
+    await loadLibrary(metadataUrl);
+  } else {
+    await loadLibrary(SAMPLE_CONFIG_URL);
+  }
 }
 
 async function loadLibrary(url) {
